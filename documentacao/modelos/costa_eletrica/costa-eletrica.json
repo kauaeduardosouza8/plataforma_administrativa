@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "id": "costa_eletrica",
+  "name": "Costa Elétrica",
+  "default_mode": "dark",
+  "preferences": {
+    "dark_background": "#181123",
+    "light_background": "#fff0eb",
+    "accent": "#ff77b0"
+  },
+  "typography": {
+    "title_family": ["Bahnschrift", "Segoe UI", "sans-serif"],
+    "title_weight": 700,
+    "body_family": ["Segoe UI", "sans-serif"]
+  },
+  "shape": {
+    "panel_radius_px": 14,
+    "control_radius_px": 8,
+    "grid_gap_px": 12,
+    "header_stripe_px": 3
+  },
+  "sunset": {
+    "colors": ["#ffbd80", "#ff77b0", "#bda4ff"],
+    "header_stops": [0, 0.5, 1],
+    "horizon_stops": [0, 0.55, 1],
+    "accent_index": 1
+  },
+  "brand": {
+    "background": "#3d334b",
+    "border": "#ae5a86",
+    "symbol": "#ff77b0"
+  },
+  "modes": {
+    "dark": {
+      "bg": "#181123",
+      "surface": "#271c37",
+      "field": "#20162e",
+      "deep": "#150e21",
+      "text": "#fff3fa",
+      "muted": "#baafba",
+      "border": "#574b62",
+      "accent": "#ff77b0",
+      "accent_ink": "#ff77b0",
+      "accent_text": "#18263a",
+      "selection": "#ff77b0",
+      "selection_text": "#18263a",
+      "danger": "#e0637a",
+      "last_bg": "#562644",
+      "last_text": "#e9eef7",
+      "nav_bg": "#21142f",
+      "nav_text": "#e9eef7",
+      "nav_muted": "#b7b8c5",
+      "nav_active": "#3d334b",
+      "nav_active_text": "#e9eef7",
+      "chrome_accent": "#ff77b0",
+      "hero_bg": "#432847",
+      "hero_text": "#fff3fa",
+      "hero_muted": "#baafba"
+    },
+    "light": {
+      "bg": "#fff0eb",
+      "surface": "#fffaf7",
+      "field": "#f8e5f2",
+      "deep": "#eddbf1",
+      "text": "#39213d",
+      "muted": "#655064",
+      "border": "#d3cace",
+      "accent": "#ff77b0",
+      "accent_ink": "#6a365a",
+      "accent_text": "#18263a",
+      "selection": "#ff77b0",
+      "selection_text": "#18263a",
+      "danger": "#af2e4a",
+      "last_bg": "#f7dce0",
+      "last_text": "#18263a",
+      "nav_bg": "#21142f",
+      "nav_text": "#e9eef7",
+      "nav_muted": "#b7b8c5",
+      "nav_active": "#3d334b",
+      "nav_active_text": "#e9eef7",
+      "chrome_accent": "#ff77b0",
+      "hero_bg": "#ffe9ee",
+      "hero_text": "#39213d",
+      "hero_muted": "#655064"
+    }
+  }
+}

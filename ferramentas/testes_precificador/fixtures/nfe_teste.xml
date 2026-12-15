@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NFe xmlns="http://www.portalfiscal.inf.br/nfe">
+  <infNFe Id="NFe12345678901234567890123456789012345678901234">
+    <ide>
+      <nNF>1234</nNF>
+      <dhEmi>2026-07-01T09:30:00-03:00</dhEmi>
+    </ide>
+    <emit>
+      <CNPJ>12345678000199</CNPJ>
+      <xNome>Fornecedor de teste</xNome>
+    </emit>
+    <det nItem="1">
+      <prod>
+        <cProd>MED-001</cProd>
+        <xProd>Medicamento de teste</xProd>
+        <NCM>30049099</NCM>
+        <CFOP>5102</CFOP>
+        <qCom>1</qCom>
+        <vProd>10.00</vProd>
+        <med>
+          <cProdANVISA>1234567890123</cProdANVISA>
+          <vPMC>18.90</vPMC>
+        </med>
+      </prod>
+      <imposto/>
+    </det>
+    <det nItem="2">
+      <prod>
+        <cProd>ALIM-001</cProd>
+        <cEAN>7891234567890</cEAN>
+        <xProd>Alimento de teste</xProd>
+        <NCM>21069090</NCM>
+        <CFOP>5102</CFOP>
+        <qCom>2</qCom>
+        <vProd>50.00</vProd>
+      </prod>
+      <imposto>
+        <ICMS>
+          <ICMSSN102>
+            <orig>0</orig>
+            <CSOSN>102</CSOSN>
+            <vCredICMSSN>9.99</vCredICMSSN>
+          </ICMSSN102>
+        </ICMS>
+      </imposto>
+    </det>
+  </infNFe>
+</NFe>

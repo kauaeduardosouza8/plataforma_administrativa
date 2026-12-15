@@ -1,0 +1,47 @@
+{
+  "cmed": [
+    {"titulo": "Produto CMED A · 30 unidades", "detalhe": "Código DEMO-1001 · PMC ilustrativo R$ 24,90", "situacao": "PMC"},
+    {"titulo": "Produto CMED B · 60 unidades", "detalhe": "Código DEMO-1002 · PMC ilustrativo R$ 42,50", "situacao": "PMC"},
+    {"titulo": "Produto CMED C · 20 unidades", "detalhe": "Código DEMO-1003 · PMVG ilustrativo R$ 15,30", "situacao": "PMVG"},
+    {"titulo": "Produto CMED D · 10 unidades", "detalhe": "Código DEMO-1004 · PMC ilustrativo R$ 18,00", "situacao": "PMC"}
+  ],
+  "convenios": [
+    {"titulo": "Venda demonstrativa 001", "detalhe": "Competência atual · 2 parcelas", "situacao": "A conferir"},
+    {"titulo": "Venda demonstrativa 002", "detalhe": "Competência atual · 3 parcelas", "situacao": "A conferir"},
+    {"titulo": "Venda demonstrativa 003", "detalhe": "Competência anterior · 1 parcela", "situacao": "Conferida"}
+  ],
+  "devolucoes": [
+    {"titulo": "Devolução demonstrativa 001", "detalhe": "Fornecedor exemplo A · crédito integral", "situacao": "Aguardando crédito", "fila": true},
+    {"titulo": "Devolução demonstrativa 002", "detalhe": "Fornecedor exemplo B · crédito parcial", "situacao": "Aguardando crédito", "fila": true},
+    {"titulo": "Devolução demonstrativa 003", "detalhe": "Fornecedor exemplo C", "situacao": "Coleta solicitada", "fila": false},
+    {"titulo": "Devolução demonstrativa 004", "detalhe": "Fornecedor exemplo D", "situacao": "Concluída", "fila": false}
+  ],
+  "tarefas": [
+    {"titulo": "Conferir os documentos recebidos", "detalhe": "Hoje · Administrativo", "situacao": "Pendente", "fila": true},
+    {"titulo": "Revisar a fila de reposição", "detalhe": "Hoje · Estoque", "situacao": "Pendente", "fila": true},
+    {"titulo": "Organizar o fechamento semanal", "detalhe": "Hoje · Rotina", "situacao": "Pendente", "fila": true},
+    {"titulo": "Revisar a lista de materiais", "detalhe": "Amanhã · Estoque", "situacao": "Agendada", "fila": false}
+  ],
+  "faturas": [
+    {"titulo": "Fatura demonstrativa 001", "detalhe": "Convênio exemplo A · competência atual", "situacao": "Emitida"},
+    {"titulo": "Fatura demonstrativa 002", "detalhe": "Convênio exemplo B · competência anterior", "situacao": "Emitida"},
+    {"titulo": "Fatura demonstrativa 003", "detalhe": "Convênio exemplo C · competência anterior", "situacao": "Emitida"}
+  ],
+  "uso_interno": [
+    {"titulo": "Etiquetas adesivas", "detalhe": "Material de escritório · 4 unidades", "situacao": "Disponível"},
+    {"titulo": "Papel A4", "detalhe": "Material de escritório · 2 pacotes", "situacao": "Disponível"},
+    {"titulo": "Sacos para descarte", "detalhe": "Limpeza · 3 unidades", "situacao": "Disponível"}
+  ],
+  "pbms": [
+    {"titulo": "Reposição demonstrativa 001", "detalhe": "Item exemplo A · 4 dias na fila", "situacao": "Aguardando", "fila": true},
+    {"titulo": "Reposição demonstrativa 002", "detalhe": "Item exemplo B · 3 dias na fila", "situacao": "Aguardando", "fila": true},
+    {"titulo": "Reposição demonstrativa 003", "detalhe": "Item exemplo C · 2 dias na fila", "situacao": "Aguardando", "fila": true},
+    {"titulo": "Reposição demonstrativa 004", "detalhe": "Item exemplo D · 1 dia na fila", "situacao": "Aguardando", "fila": true},
+    {"titulo": "Reposição demonstrativa 005", "detalhe": "Item exemplo E", "situacao": "Recebido", "fila": false}
+  ],
+  "precificador": [
+    {"titulo": "NF-e demonstrativa 001", "detalhe": "Fornecedor exemplo A · 6 itens", "situacao": "Revisada"},
+    {"titulo": "NF-e demonstrativa 002", "detalhe": "Fornecedor exemplo B · 3 itens", "situacao": "Em análise"},
+    {"titulo": "NF-e demonstrativa 003", "detalhe": "Fornecedor exemplo C · 4 itens", "situacao": "Revisada"}
+  ]
+}

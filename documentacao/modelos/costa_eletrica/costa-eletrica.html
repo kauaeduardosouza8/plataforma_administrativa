@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="pt-BR" data-mode="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Costa Elétrica · Prévia do tema</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { color-scheme: dark; }
+    html[data-mode="light"] { color-scheme: light; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 400 1rem/1.5 var(--body-family);
+    }
+    button { font: inherit; }
+    :focus-visible { outline: 2px solid var(--focus-ink, var(--accent-ink)); outline-offset: 3px; }
+    ::selection { color: var(--selection-text); background: var(--selection); }
+    .wrap { width: min(68rem, calc(100% - 3rem)); margin-inline: auto; }
+    .site-header {
+      background: var(--nav-bg);
+      color: var(--nav-text);
+      --focus-ink: var(--chrome-accent);
+    }
+    .site-header::after {
+      content: "";
+      display: block;
+      height: var(--header-stripe-px);
+      background: var(--sunset-gradient);
+    }
+    .header-row { min-height: 4.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .identity { display: flex; align-items: center; gap: .65rem; font-weight: var(--title-weight); }
+    .identity svg { flex: none; width: 2.25rem; height: 2.25rem; }
+    .mode-switch { display: flex; align-items: center; gap: .2rem; padding: .25rem; border-radius: var(--control-radius-px); }
+    .mode-switch button {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--nav-text);
+      padding: .35rem .65rem;
+      border-radius: var(--control-radius-px);
+      cursor: pointer;
+    }
+    .mode-switch button[aria-pressed="true"] {
+      border-color: var(--chrome-accent);
+      background: var(--nav-active);
+      color: var(--nav-active-text);
+    }
+    main { padding-block: clamp(1.5rem, 4vw, 3.25rem); }
+    h1, h2, h3 { font-family: var(--title-family); font-weight: var(--title-weight); line-height: 1.08; }
+    h1 { font-size: clamp(2rem, 5vw, 3.4rem); margin: 0 0 1rem; color: var(--accent-ink); }
+    h2 { font-size: 1.35rem; margin: 0 0 .85rem; }
+    h3 { font-size: 1.1rem; margin: 0 0 .4rem; }
+    p { margin: 0; }
+    .hero {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      align-items: center;
+      min-height: 9rem;
+      overflow: hidden;
+      padding: 1.4rem;
+      background: var(--hero-bg);
+      color: var(--hero-text);
+      border-radius: var(--panel-radius-px);
+    }
+    .hero p { color: var(--hero-muted); }
+    .hero svg { position: absolute; bottom: 0; right: 2%; height: 96%; width: 45%; z-index: -1; }
+    .modules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap-px); margin-block: var(--grid-gap-px) 2.25rem; }
+    .card {
+      position: relative;
+      padding: 1.35rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--panel-radius-px);
+      background: var(--surface);
+    }
+    .card::before { position: absolute; inset: 0 auto auto 1.25rem; content: ""; width: 2.6rem; height: 2px; background: var(--accent-ink); }
+    .card p { font-size: .875rem; color: var(--muted); }
+    .details { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; gap: 1.35rem; }
+    .table-frame { overflow: hidden; border: 1px solid var(--border); border-radius: var(--panel-radius-px); }
+    table { width: 100%; border-collapse: collapse; text-align: left; background: var(--surface); font-size: .9rem; }
+    th, td { padding: .75rem .9rem; }
+    th { color: var(--muted); background: var(--field); border-bottom: 1px solid var(--accent-ink); }
+    tbody tr + tr { border-top: 1px solid var(--border); }
+    .status { color: var(--accent-ink); font-weight: 600; }
+    .palette { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--grid-gap-px); margin: 0; }
+    .sample { min-width: 0; display: flex; flex-direction: column; gap: .32rem; font-size: .875rem; color: var(--muted); }
+    .sample dt { color: var(--text); }
+    .sample dd { margin: 0; }
+    .sample dd:first-of-type { order: -1; min-height: 2.7rem; border-radius: var(--control-radius-px); }
+    .sample code { font-size: .79rem; }
+    @media (max-width: 46rem) {
+      .details { grid-template-columns: 1fr; }
+      .hero svg { right: 0; width: 40%; }
+    }
+    @media (max-width: 35rem) {
+      .wrap { width: calc(100% - 2rem); }
+      .modules { grid-template-columns: 1fr; }
+      .hero { min-height: auto; }
+      .hero svg { display: none; }
+      .header-row { min-height: 4rem; flex-wrap: wrap; padding-block: .5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <div class="identity">
+        <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M4 4h47l9 9v47H13l-9-9z" fill="var(--brand-background)" stroke="var(--brand-border)" stroke-width="2.25"/>
+          <g fill="var(--brand-symbol)">
+            <rect x="14" y="14" width="12" height="36" rx="3"/>
+            <path d="M34.5 14H41a9.5 9.5 0 0 1 0 19h-6.5a3 3 0 0 1-3-3V17a3 3 0 0 1 3-3Z"/>
+            <rect x="31.5" y="38.5" width="13.5" height="11.5" rx="3"/>
+          </g>
+        </svg>
+        Costa Elétrica
+      </div>
+      <div class="mode-switch" role="group" aria-label="Modo de cor">
+        <button type="button" data-set-mode="dark" aria-pressed="true">Escuro</button>
+        <button type="button" data-set-mode="light" aria-pressed="false">Claro</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>Área de trabalho</h1>
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <h2 id="hero-title">Pendências</h2>
+        <p>3 tarefas e 2 conferências</p>
+      </div>
+      <svg viewBox="0 0 360 132" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="sky" x2="0" y2="1">
+            <stop offset="0" stop-color="var(--sunset-0)"/>
+            <stop offset=".55" stop-color="var(--sunset-1)"/>
+            <stop offset="1" stop-color="var(--sunset-2)"/>
+          </linearGradient>
+          <clipPath id="sun"><circle cx="226" cy="69" r="49"/></clipPath>
+        </defs>
+        <path fill="url(#sky)" clip-path="url(#sun)" d="M176 19h100v58H176zm0 64h100v4H176zm0 9h100v4H176zm0 9h100v4H176zm0 9h100v4H176z"/>
+        <path fill="var(--deep)" d="M110 104h18v10h-18zm22-9h16v19h-16zm20-9h19v28h-19zm24 16h10v12h-10zm92-8h18v20h-18zm23-11h13v31h-13zm18 20h23v11h-23z"/>
+        <path fill="none" stroke="var(--sunset-2)" d="M42 114.5H347m-160 10h87"/>
+      </svg>
+    </section>
+    <div class="modules" aria-label="Exemplos de cartões de módulos">
+      <article class="card"><h3>Tarefas</h3><p>Agenda e atividades do dia</p></article>
+      <article class="card"><h3>Devoluções</h3><p>Coletas e recebimentos de crédito</p></article>
+      <article class="card"><h3>Faturas</h3><p>Convênios e emissão de documentos</p></article>
+    </div>
+    <div class="details">
+      <section aria-labelledby="table-title">
+        <h2 id="table-title">Tabela de exemplo</h2>
+        <div class="table-frame">
+          <table aria-labelledby="table-title">
+            <thead><tr><th scope="col">Registro</th><th scope="col">Situação</th></tr></thead>
+            <tbody>
+              <tr><td>Conferência de faturas</td><td class="status">Pendente</td></tr>
+              <tr><td>Atualização do catálogo</td><td>Concluída</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section aria-labelledby="palette-title">
+        <h2 id="palette-title">Paleta do tema</h2>
+        <dl class="palette">
+          <div class="sample" data-sample="0"><dt>Pêssego</dt><dd></dd><dd class="hex"></dd></div>
+          <div class="sample" data-sample="1"><dt>Rosa</dt><dd></dd><dd class="hex"></dd></div>
+          <div class="sample" data-sample="2"><dt>Violeta</dt><dd></dd><dd class="hex"></dd></div>
+        </dl>
+      </section>
+    </div>
+  </main>
+  <script id="theme-data" type="application/json">
+{
+  "schema_version": 1,
+  "id": "costa_eletrica",
+  "name": "Costa Elétrica",
+  "default_mode": "dark",
+  "preferences": {
+    "dark_background": "#181123",
+    "light_background": "#fff0eb",
+    "accent": "#ff77b0"
+  },
+  "typography": {
+    "title_family": ["Bahnschrift", "Segoe UI", "sans-serif"],
+    "title_weight": 700,
+    "body_family": ["Segoe UI", "sans-serif"]
+  },
+  "shape": {
+    "panel_radius_px": 14,
+    "control_radius_px": 8,
+    "grid_gap_px": 12,
+    "header_stripe_px": 3
+  },
+  "sunset": {
+    "colors": ["#ffbd80", "#ff77b0", "#bda4ff"],
+    "header_stops": [0, 0.5, 1],
+    "horizon_stops": [0, 0.55, 1],
+    "accent_index": 1
+  },
+  "brand": {
+    "background": "#3d334b",
+    "border": "#ae5a86",
+    "symbol": "#ff77b0"
+  },
+  "modes": {
+    "dark": {
+      "bg": "#181123",
+      "surface": "#271c37",
+      "field": "#20162e",
+      "deep": "#150e21",
+      "text": "#fff3fa",
+      "muted": "#baafba",
+      "border": "#574b62",
+      "accent": "#ff77b0",
+      "accent_ink": "#ff77b0",
+      "accent_text": "#18263a",
+      "selection": "#ff77b0",
+      "selection_text": "#18263a",
+      "danger": "#e0637a",
+      "last_bg": "#562644",
+      "last_text": "#e9eef7",
+      "nav_bg": "#21142f",
+      "nav_text": "#e9eef7",
+      "nav_muted": "#b7b8c5",
+      "nav_active": "#3d334b",
+      "nav_active_text": "#e9eef7",
+      "chrome_accent": "#ff77b0",
+      "hero_bg": "#432847",
+      "hero_text": "#fff3fa",
+      "hero_muted": "#baafba"
+    },
+    "light": {
+      "bg": "#fff0eb",
+      "surface": "#fffaf7",
+      "field": "#f8e5f2",
+      "deep": "#eddbf1",
+      "text": "#39213d",
+      "muted": "#655064",
+      "border": "#d3cace",
+      "accent": "#ff77b0",
+      "accent_ink": "#6a365a",
+      "accent_text": "#18263a",
+      "selection": "#ff77b0",
+      "selection_text": "#18263a",
+      "danger": "#af2e4a",
+      "last_bg": "#f7dce0",
+      "last_text": "#18263a",
+      "nav_bg": "#21142f",
+      "nav_text": "#e9eef7",
+      "nav_muted": "#b7b8c5",
+      "nav_active": "#3d334b",
+      "nav_active_text": "#e9eef7",
+      "chrome_accent": "#ff77b0",
+      "hero_bg": "#ffe9ee",
+      "hero_text": "#39213d",
+      "hero_muted": "#655064"
+    }
+  }
+}
+  </script>
+  <script>
+    const theme = JSON.parse(document.getElementById('theme-data').textContent);
+    const root = document.documentElement;
+    const buttons = [...document.querySelectorAll('[data-set-mode]')];
+    const tokenName = name => name.replaceAll('_', '-');
+    const fontList = families => families.map(family => family === 'sans-serif' ? family : `"${family}"`).join(', ');
+
+    for (const [key, value] of Object.entries(theme.shape)) {
+      root.style.setProperty(`--${tokenName(key)}`, `${value}px`);
+    }
+    for (const [key, color] of Object.entries(theme.brand)) {
+      root.style.setProperty(`--brand-${key}`, color);
+    }
+    root.style.setProperty('--title-family', fontList(theme.typography.title_family));
+    root.style.setProperty('--body-family', fontList(theme.typography.body_family));
+    root.style.setProperty('--title-weight', theme.typography.title_weight);
+
+    const stops = theme.sunset.colors.map((color, index) => {
+      root.style.setProperty(`--sunset-${index}`, color);
+      const sample = document.querySelector(`[data-sample="${index}"]`);
+      sample.querySelector('dd').style.backgroundColor = color;
+      const code = document.createElement('code');
+      code.textContent = color.toUpperCase();
+      sample.querySelector('.hex').append(code);
+      return `${color} ${theme.sunset.header_stops[index] * 100}%`;
+    });
+    root.style.setProperty('--sunset-gradient', `linear-gradient(90deg, ${stops.join(', ')})`);
+
+    function applyMode(mode) {
+      root.dataset.mode = mode;
+      for (const [key, value] of Object.entries(theme.modes[mode])) {
+        root.style.setProperty(`--${tokenName(key)}`, value);
+      }
+      for (const button of buttons) {
+        button.setAttribute('aria-pressed', String(button.dataset.setMode === mode));
+      }
+    }
+
+    for (const button of buttons) button.addEventListener('click', () => applyMode(button.dataset.setMode));
+    applyMode(theme.default_mode);
+  </script>
+</body>
+</html>
